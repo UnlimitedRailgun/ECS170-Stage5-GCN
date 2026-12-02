@@ -1,0 +1,37 @@
+{
+  "name": "cora",
+  "nodes": 2708,
+  "features": 1433,
+  "classes": [
+    "Case_Based",
+    "Genetic_Algorithms",
+    "Neural_Networks",
+    "Probabilistic_Methods",
+    "Reinforcement_Learning",
+    "Rule_Learning",
+    "Theory"
+  ],
+  "class_counts": [
+    298,
+    418,
+    818,
+    426,
+    217,
+    180,
+    351
+  ],
+  "directed_link_rows": 5429,
+  "raw_self_links": 0,
+  "undirected_edges_excluding_self": 5278,
+  "zero_feature_rows": 0,
+  "train": 140,
+  "test": 1050,
+  "other": 1518,
+  "train_per_class": 20,
+  "test_per_class": 150,
+  "split_seed": 170,
+  "sha256": {
+    "node": "b8ebed0fd45e53995abafd1b70cf6a9fcc8f86abc5826d69b97fe6ca46e9c8ee",
+    "link": "ec1a372391b7f0f60a6aff0084e8abd8f19f0faa7e1f2441a41c492042d5945e"
+  }
+}
