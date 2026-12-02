@@ -6,7 +6,7 @@ This project implements a two-layer graph convolutional network (GCN) in PyTorch
 
 Use Python 3.12. Extract the instructor's archive so each of `stage_5_data/cora/`, `stage_5_data/citeseer/` and `stage_5_data/pubmed/` contains a `node` file and a `link` file. [Download the course data](https://drive.google.com/file/d/1L_MolRhZczh8eECQuTzABMXlVkyxl-yJ/view?usp=sharing)
 
-From the repository root, run these commands in a virtual environment. They reproduce the original 27 runs, the ten-split comparison for all three datasets, and the paired Citeseer follow-up.
+From the repository root, run these commands in a virtual environment. They reproduce the original 27 runs, the ten-split comparison for all three datasets, and the Citeseer regularization and width comparisons.
 
 ```shell
 python -m pip install -r requirements.txt
@@ -15,6 +15,7 @@ python -m script.stage_5_script.verify_results --results results_new --data stag
 python -m script.stage_5_script.plot_results --results results_new --output figures_new
 python -m script.stage_5_script.run_split_study --data stage_5_data --output results_new/split_study
 python -m script.stage_5_script.run_citeseer_control --data stage_5_data --baseline results_new/split_study/predictions.csv --output results_new/citeseer_control
+python -m script.stage_5_script.run_citeseer_width_study --data stage_5_data --output results_new/citeseer_width
 ```
 
 The trainer requires a new or empty output folder. For another run, choose a fresh name and use it throughout the commands. The recorded environment used Python 3.12.13, PyTorch 2.14.1+cpu, NumPy 2.5.4, SciPy 1.18.1 and four CPU threads.
@@ -43,6 +44,7 @@ The original Cora GCN-16 run with split seed 170 and model seed 170 classified 8
 | [Ten-split summary](results/split_study/summary.csv) | Mean accuracy, sample SD and standard error for each dataset |
 | [Per-split scores](results/split_study/per_split.csv) and [predictions](results/split_study/predictions.csv) | Counts for all 30 supplementary runs and their individual test predictions |
 | [Citeseer control summary](results/citeseer_control/summary.csv), [paired scores](results/citeseer_control/per_split.csv) and [predictions](results/citeseer_control/predictions.csv) | Same ten test sets and 150 epochs, with input and hidden dropout and zero biases |
+| [Citeseer width summary](results/citeseer_width/summary.csv), [per-split scores](results/citeseer_width/per_split.csv), [predictions](results/citeseer_width/predictions.csv) and [settings](results/citeseer_width/settings.json) | Paired GCN-16 and GCN-32 results on 30 splits, with two input-dropout variants on the middle ten |
 
 To check the published original runs without retraining, run `python -m script.stage_5_script.verify_results --results results --data stage_5_data`. This recomputes all four metrics, checks the saved splits and replays the three reference checkpoints. Omitting `--data` verifies the saved predictions and scores without the dataset download.
 
@@ -61,3 +63,15 @@ The paper and course columns give mean test accuracy ± standard error across te
 On Citeseer the AI topic accounts for 249 of 3,312 nodes. Each course test set gives it one-sixth of the weight. The baseline correctly classified 678 of the 2,000 AI test appearances across the ten splits (33.9%).
 
 The paired Citeseer control adds dropout of 0.5 to input features and fixes both biases at zero, following the authors' layer settings. It retains the baseline's hidden dropout, model seed, training labels and fixed 150-epoch budget. Its mean was **66.39 ± 0.41%**, a paired gain of **0.61 percentage points** and **1.51 points below** the paper. [Authors' GCN implementation](https://github.com/tkipf/gcn/tree/39a4089fe72ad9f055ed6fdb9746abdcfebc4d81/gcn)
+
+### Citeseer hidden width
+
+Each width uses the same 120 training and 1,200 test nodes within a split, model seed 170 and 150 epochs. Both biases are trainable. The first ten splits are the ones used for the three-dataset comparison above. We chose the next two blocks before running this follow-up. On seeds 180–189 we compared four settings. On seeds 190–199 we compared only the two prespecified widths. All three blocks draw from the same course graph.
+
+| Split seeds | GCN-16 accuracy (%) | GCN-32 accuracy (%) | Paired change (pp) |
+| --- | ---: | ---: | ---: |
+| Original (170–179) | 65.78 ± 0.26 | 66.49 ± 0.37 | +0.71 ± 0.33 |
+| Candidate comparison (180–189) | 65.69 ± 0.68 | 66.08 ± 0.75 | +0.38 ± 0.20 |
+| Width confirmation (190–199) | 65.23 ± 0.49 | 65.33 ± 0.50 | +0.10 ± 0.20 |
+
+Entries are means ± standard errors across the ten splits in the row. For the last column, both the mean and its standard error use the ten unrounded within-split differences. On the original splits, GCN-32 was 1.41 percentage points below the paper's Citeseer mean of 67.9%. On seeds 180–189, adding 50% input dropout gave 65.48% with 16 units and 66.02% with 32 units. Both of those variants keep trainable biases and hidden dropout at 0.5. In the prediction file, each row identifies one test paper on one split, and each model column gives its predicted class index. Empty cells mean that the model was not run on that split.
