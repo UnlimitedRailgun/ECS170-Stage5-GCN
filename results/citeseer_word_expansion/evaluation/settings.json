@@ -1,0 +1,61 @@
+{
+  "dataset": "citeseer",
+  "source_sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  },
+  "groups": {
+    "original": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "fresh": [
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219
+    ]
+  },
+  "model_seed": 170,
+  "hidden": 32,
+  "epochs": 150,
+  "dropout_hidden": 0.5,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay_input_weight_only": 0.0005,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "inner_folds": 4,
+  "inner_fold_seed": "1700 + split_seed",
+  "extra_validation_labels": 0,
+  "candidate_tie_order": [
+    "baseline",
+    "expanded",
+    "baseline_refined",
+    "expanded_refined"
+  ],
+  "model_selection": "most correct across four training-only folds",
+  "text_similarity": "cosine of L2-normalized TF-IDF plus its normalized citation-neighborhood mean",
+  "text_neighbors": 10,
+  "text_weight": "row-normalized positive cosine cubed; excludes self",
+  "expanded_input": "0.35 * X + 0.65 * T X",
+  "gcn_layers": "original symmetric citation operator",
+  "refinement": "12 iterations, 0.25 GCN probability restart, equal citation and text transition weight",
+  "clamping": "one-hot labels of current fitting rows only",
+  "threads": 4,
+  "torch": "2.14.1+cpu"
+}
