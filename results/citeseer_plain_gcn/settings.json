@@ -40,11 +40,11 @@
     {
       "name": "reference32",
       "width": 32,
-      "input_dropout": 0,
+      "input_dropout": 0.0,
       "hidden_dropout": 0.5,
       "weight_decay": 0.0005,
       "train_bias": true,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -54,7 +54,7 @@
       "hidden_dropout": 0.5,
       "weight_decay": 0.0005,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -64,7 +64,7 @@
       "hidden_dropout": 0.5,
       "weight_decay": 0.0005,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -74,17 +74,17 @@
       "hidden_dropout": 0.5,
       "weight_decay": 0.0005,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
       "name": "reference64",
       "width": 64,
-      "input_dropout": 0,
+      "input_dropout": 0.0,
       "hidden_dropout": 0.5,
       "weight_decay": 0.0005,
       "train_bias": true,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -94,7 +94,7 @@
       "hidden_dropout": 0.5,
       "weight_decay": 0.0001,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -104,7 +104,7 @@
       "hidden_dropout": 0.5,
       "weight_decay": 0.002,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -114,7 +114,7 @@
       "hidden_dropout": 0.65,
       "weight_decay": 0.0005,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.01
     },
     {
@@ -134,7 +134,7 @@
       "hidden_dropout": 0.5,
       "weight_decay": 0.0005,
       "train_bias": false,
-      "label_smoothing": 0,
+      "label_smoothing": 0.0,
       "learning_rate": 0.02
     }
   ],
