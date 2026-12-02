@@ -1,0 +1,87 @@
+{
+  "dataset": "citeseer",
+  "source_sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  },
+  "groups": {
+    "original": {
+      "split_seeds": [
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179
+      ],
+      "models": [
+        "gcn16",
+        "gcn32"
+      ]
+    },
+    "candidate": {
+      "split_seeds": [
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189
+      ],
+      "models": [
+        "gcn16",
+        "gcn32",
+        "gcn16_input_dropout",
+        "gcn32_input_dropout"
+      ]
+    },
+    "confirmation": {
+      "split_seeds": [
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "models": [
+        "gcn16",
+        "gcn32"
+      ]
+    }
+  },
+  "model_seed": 170,
+  "epochs": 150,
+  "checkpoint": "final epoch",
+  "training_labels_per_class": 20,
+  "test_nodes_per_class": 200,
+  "validation_nodes": 0,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay_input_weight_only": 0.0005,
+  "hidden_dropout": 0.5,
+  "input_dropout": {
+    "gcn16": 0.0,
+    "gcn32": 0.0,
+    "gcn16_input_dropout": 0.5,
+    "gcn32_input_dropout": 0.5
+  },
+  "biases": "trainable for every model",
+  "device": "cpu",
+  "threads": 4,
+  "torch_version": "2.14.1+cpu",
+  "data_split_rng": "numpy.random.default_rng",
+  "uncertainty": "sample standard deviation across splits divided by sqrt(n_splits)"
+}
