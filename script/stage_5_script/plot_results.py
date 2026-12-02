@@ -90,8 +90,10 @@ def convergence(c, results, config):
     ceiling = max(2.0, np.ceil(2 * max(max(a) for a in histories.values())) / 2)
     epochs = config["epochs"]
     bottom, height = 37, 85
+    left_margin, right_margin, panel_gap = 32, 18, 22
+    plot_width = (WIDTH - left_margin - right_margin - panel_gap * (len(datasets) - 1)) / len(datasets)
     for i, name in enumerate(datasets):
-        left, plot_width = 32 + 151 * i, 124
+        left = left_margin + i * (plot_width + panel_gap)
         label(c, left + plot_width / 2, 132, ["Cora", "Citeseer", "Pubmed"][i], 10.2, bold=True, align="center")
         for tick in np.arange(0, ceiling + 0.05, 0.5):
             y = bottom + height * tick / ceiling
