@@ -1,0 +1,143 @@
+{
+  "dataset": "Citeseer",
+  "model": "one ordinary two-layer NodeClassifier with ReLU",
+  "inputs": "original row-normalized words and original symmetric normalized citation edges with self-loops",
+  "groups": {
+    "original": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "new": [
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239
+    ]
+  },
+  "model_seed": 170,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "optimizer": "Adam with weight decay on the first weight matrix only",
+  "checkpoints": [
+    75,
+    150
+  ],
+  "settings": [
+    {
+      "name": "reference32",
+      "width": 32,
+      "input_dropout": 0.0,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": true,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "drop32",
+      "width": 32,
+      "input_dropout": 0.5,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "drop64",
+      "width": 64,
+      "input_dropout": 0.5,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "drop128",
+      "width": 128,
+      "input_dropout": 0.5,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "reference64",
+      "width": 64,
+      "input_dropout": 0.0,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": true,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "light_decay64",
+      "width": 64,
+      "input_dropout": 0.5,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0001,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "strong_decay64",
+      "width": 64,
+      "input_dropout": 0.5,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.002,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "high_dropout64",
+      "width": 64,
+      "input_dropout": 0.65,
+      "hidden_dropout": 0.65,
+      "weight_decay": 0.0005,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "smooth64",
+      "width": 64,
+      "input_dropout": 0.35,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": true,
+      "label_smoothing": 0.08,
+      "learning_rate": 0.01
+    },
+    {
+      "name": "fast64",
+      "width": 64,
+      "input_dropout": 0.5,
+      "hidden_dropout": 0.5,
+      "weight_decay": 0.0005,
+      "train_bias": false,
+      "label_smoothing": 0.0,
+      "learning_rate": 0.02
+    }
+  ],
+  "selection": "Fixed settings specified before scoring. The original-group maximum is exploratory.",
+  "statistic": "unweighted mean accuracy and sample standard error across ten splits"
+}
