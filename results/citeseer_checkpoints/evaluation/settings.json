@@ -1,0 +1,65 @@
+{
+  "dataset": "citeseer",
+  "source_sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  },
+  "groups": {
+    "original": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "fresh": [
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229
+    ]
+  },
+  "model_seed": 170,
+  "features": "unmodified course words",
+  "graph": "original normalized course citation adjacency",
+  "hidden_units": 32,
+  "hidden_dropout": 0.5,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay_input_weight_only": 0.0005,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "extra_validation_labels": 0,
+  "folds": 4,
+  "fold_seed": "1700 + split_seed",
+  "selection": "maximize total validation correct, then minimize total validation cross-entropy, then list order",
+  "configs": {
+    "hidden_dropout": "trainable biases, hidden dropout only",
+    "input_hidden_dropout_zero_bias": "frozen zero biases, 0.5 input and hidden dropout"
+  },
+  "epochs": [
+    25,
+    50,
+    75,
+    100,
+    150,
+    200
+  ],
+  "baseline": [
+    "hidden_dropout",
+    150
+  ],
+  "threads": 4,
+  "torch_version": "2.14.1+cpu"
+}
