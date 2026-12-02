@@ -1,0 +1,31 @@
+{
+  "dataset": "citeseer",
+  "split_seeds": [
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179
+  ],
+  "model_seed": 170,
+  "training_labels_per_class": 20,
+  "test_nodes_per_class": 200,
+  "hidden": 16,
+  "epochs": 150,
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "weight_decay_input_only": 0.0005,
+  "input_dropout": 0.5,
+  "hidden_dropout": 0.5,
+  "biases": "frozen at zero",
+  "checkpoint": "final epoch",
+  "validation_nodes": 0,
+  "threads": 4,
+  "torch_version": "2.14.1+cpu",
+  "reference": "https://github.com/tkipf/gcn/tree/39a4089fe72ad9f055ed6fdb9746abdcfebc4d81/gcn"
+}

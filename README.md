@@ -6,7 +6,7 @@ This project implements a two-layer graph convolutional network (GCN) in PyTorch
 
 Use Python 3.12. Extract the instructor's archive so each of `stage_5_data/cora/`, `stage_5_data/citeseer/` and `stage_5_data/pubmed/` contains a `node` file and a `link` file. [Download the course data](https://drive.google.com/file/d/1L_MolRhZczh8eECQuTzABMXlVkyxl-yJ/view?usp=sharing)
 
-From the repository root, run these commands in a virtual environment. The first training command reproduces the original 27 runs. The last command trains GCN-16 on ten separate splits of each dataset for the paper comparison.
+From the repository root, run these commands in a virtual environment. They reproduce the original 27 runs, the ten-split comparison for all three datasets, and the paired Citeseer follow-up.
 
 ```shell
 python -m pip install -r requirements.txt
@@ -14,6 +14,7 @@ python -m script.stage_5_script.run_experiments --data stage_5_data --output res
 python -m script.stage_5_script.verify_results --results results_new --data stage_5_data
 python -m script.stage_5_script.plot_results --results results_new --output figures_new
 python -m script.stage_5_script.run_split_study --data stage_5_data --output results_new/split_study
+python -m script.stage_5_script.run_citeseer_control --data stage_5_data --baseline results_new/split_study/predictions.csv --output results_new/citeseer_control
 ```
 
 The trainer requires a new or empty output folder. For another run, choose a fresh name and use it throughout the commands. The recorded environment used Python 3.12.13, PyTorch 2.14.1+cpu, NumPy 2.5.4, SciPy 1.18.1 and four CPU threads.
@@ -41,7 +42,22 @@ The original Cora GCN-16 run with split seed 170 and model seed 170 classified 8
 | [Training curves](figures/convergence.png) | Figure 2, computed from all 27 recorded 150-epoch loss histories |
 | [Ten-split summary](results/split_study/summary.csv) | Mean accuracy, sample SD and standard error for each dataset |
 | [Per-split scores](results/split_study/per_split.csv) and [predictions](results/split_study/predictions.csv) | Counts for all 30 supplementary runs and their individual test predictions |
+| [Citeseer control summary](results/citeseer_control/summary.csv), [paired scores](results/citeseer_control/per_split.csv) and [predictions](results/citeseer_control/predictions.csv) | Same ten test sets and 150 epochs, with input and hidden dropout and zero biases |
 
 To check the published original runs without retraining, run `python -m script.stage_5_script.verify_results --results results --data stage_5_data`. This recomputes all four metrics, checks the saved splits and replays the three reference checkpoints. Omitting `--data` verifies the saved predictions and scores without the dataset download.
 
 The GCN propagation rule follows Thomas N. Kipf and Max Welling, *Semi-Supervised Classification with Graph Convolutional Networks*, ICLR 2017. [Paper](https://openreview.net/forum?id=SJU4ayYgl)
+
+## Comparison with Table 2
+
+The paper and course columns give mean test accuracy ± standard error across ten splits. The course test sets are balanced by class and contain 1,200 Citeseer, 1,050 Cora and 600 Pubmed nodes. The paper uses 1,000 test nodes. [Table 2, random splits](https://arxiv.org/pdf/1609.02907#page=7)
+
+| Dataset | Paper (%) | Course GCN-16 (%) | Difference (percentage points) |
+| --- | ---: | ---: | ---: |
+| Citeseer | 67.9 ± 0.5 | 65.78 ± 0.26 | −2.12 |
+| Cora | 80.1 ± 0.5 | 80.63 ± 0.40 | +0.53 |
+| Pubmed | 78.9 ± 0.7 | 79.28 ± 0.60 | +0.38 |
+
+On Citeseer the AI topic accounts for 249 of 3,312 nodes. Each course test set gives it one-sixth of the weight. The baseline correctly classified 678 of the 2,000 AI test appearances across the ten splits (33.9%).
+
+The paired Citeseer control adds dropout of 0.5 to input features and fixes both biases at zero, following the authors' layer settings. It retains the baseline's hidden dropout, model seed, training labels and fixed 150-epoch budget. Its mean was **66.39 ± 0.41%**, a paired gain of **0.61 percentage points** and **1.51 points below** the paper. [Authors' GCN implementation](https://github.com/tkipf/gcn/tree/39a4089fe72ad9f055ed6fdb9746abdcfebc4d81/gcn)
