@@ -2,8 +2,8 @@ __pycache__/
 *.py[cod]
 .venv/
 stage_5_data/
-results*/
-figures*/
+/results_new*/
+/figures_new*/
 *.docx
 *.pdf
 *.zip
