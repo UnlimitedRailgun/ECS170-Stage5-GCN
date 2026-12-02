@@ -2,6 +2,8 @@
 
 This project implements a two-layer graph convolutional network (GCN) in PyTorch to predict paper topics in Cora, Citeseer and Pubmed. It compares a 16-dimensional GCN, a 32-dimensional GCN and a feature-only MLP. The code fits the course's `local_code` and `script` template.
 
+On the ten original Citeseer splits (170–179), a single two-layer GCN-64 averaged **67.425 ± 0.307%** (8,091/12,000 correct). With the same settings, its mean on ten new splits (230–239) was **66.52 ± 0.49%** (7,982/12,000). Of 20 fixed settings, one exceeded 67.4% on the original splits and none exceeded it on the new splits. [Ordinary GCN results](#citeseer-ordinary-gcn-on-two-groups-of-ten-splits)
+
 On the ten original Citeseer splits, the fixed-schedule GCN-32 scored **66.49 ± 0.37%**, and an ensemble of two GCNs and a kernel classifier with label propagation scored **67.76 ± 0.34%**. On splits 220–229, the same models scored **65.16 ± 0.67%** and **66.37 ± 0.51%**, a paired gain of 1.21 points. Results use the course label budget and report means ± standard errors. [All methods and splits](results/citeseer_pretraining/summary.csv) · [Per-node predictions](results/citeseer_pretraining/predictions.csv)
 
 ## Reproduce the experiments
@@ -21,6 +23,7 @@ python -m script.stage_5_script.run_citeseer_features --data stage_5_data --outp
 python -m script.stage_5_script.run_citeseer_word_expansion --data stage_5_data --output results_new/citeseer_word_expansion
 python -m script.stage_5_script.run_citeseer_pretraining --data stage_5_data --output results_new/citeseer_pretraining
 python -m script.stage_5_script.run_citeseer_checkpoints --data stage_5_data --output results_new/citeseer_checkpoints
+python -m script.stage_5_script.run_citeseer_plain_gcn --data stage_5_data --reference results/citeseer_plain_gcn/per_split.csv --output results_new/citeseer_plain_gcn
 python -m script.stage_5_script.plot_results --results results_new --output figures_new
 ```
 
@@ -81,6 +84,23 @@ Each width uses the same 120 training and 1,200 test nodes within a split, model
 | Width confirmation (190–199) | 65.23 ± 0.49 | 65.33 ± 0.50 | +0.10 ± 0.20 |
 
 Entries are means ± standard errors across the ten splits in the row. For the last column, both the mean and its standard error use the ten unrounded within-split differences. On the original splits, GCN-32 was 1.41 percentage points below the paper's Citeseer mean of 67.9%. On seeds 180–189, adding 50% input dropout gave 65.48% with 16 units and 66.02% with 32 units. Both of those variants keep trainable biases and hidden dropout at 0.5. In the prediction file, each row identifies one test paper on one split, and each model column gives its predicted class index. Empty cells mean that the model was not run on that split.
+
+### Citeseer ordinary GCN on two groups of ten splits
+
+The comparison used one two-layer GCN with the original word features and citation edges. Each split used 20 training and 200 test nodes per class. Model seed 170 was fixed throughout. Ten training settings were specified in advance, each evaluated at 75 and 150 epochs. The 230–239 split seeds were also fixed before test scoring. Both groups resample the same course graph.
+
+| Setting | Original 170–179, mean ± SE (%) | New 230–239, mean ± SE (%) |
+| --- | ---: | ---: |
+| Reference GCN-32, 150 epochs | 66.49 ± 0.37 | 65.89 ± 0.52 |
+| GCN-64, 75 epochs | 67.425 ± 0.307 | 66.52 ± 0.49 |
+
+The GCN-64 used 50% dropout on inputs and hidden activations, both biases fixed at zero, Adam with learning rate 0.01, and first-layer weight decay 0.002. It had the highest observed mean in the grid on each group. Its original-split accuracy exceeded 67.4% by 0.025 percentage points. Its new-split accuracy fell 0.88 points below 67.4%. Selecting the best of 20 results makes the original maximum exploratory. The paper's Citeseer reference is 67.9 ± 0.5%. [Paper, Table 2](https://arxiv.org/pdf/1609.02907#page=7)
+
+The reproduction command above runs the reported GCN-64 on both groups. To run all 20 settings, use a separate output directory. Each run writes node-level predictions, per-split counts, group means and epoch losses. The reference check verifies the correct count and a SHA-256 digest of every ordered set of 1,200 node IDs, true classes and predictions. [All settings and scores](results/citeseer_plain_gcn/summary.csv) · [Per-split counts and prediction digests](results/citeseer_plain_gcn/per_split.csv) · [Training curves](results/citeseer_plain_gcn/training_curve.csv) · [Settings](results/citeseer_plain_gcn/settings.json)
+
+```shell
+python -m script.stage_5_script.run_citeseer_plain_gcn --all-settings --data stage_5_data --reference results/citeseer_plain_gcn/per_split.csv --output results_new/citeseer_plain_gcn_grid
+```
 
 ### Citeseer pretraining and single-GCN controls
 
