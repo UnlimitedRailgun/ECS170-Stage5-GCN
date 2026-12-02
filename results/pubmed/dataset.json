@@ -1,0 +1,29 @@
+{
+  "name": "pubmed",
+  "nodes": 19717,
+  "features": 500,
+  "classes": [
+    "0",
+    "1",
+    "2"
+  ],
+  "class_counts": [
+    4103,
+    7739,
+    7875
+  ],
+  "directed_link_rows": 44324,
+  "raw_self_links": 0,
+  "undirected_edges_excluding_self": 44324,
+  "zero_feature_rows": 0,
+  "train": 60,
+  "test": 600,
+  "other": 19057,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "split_seed": 170,
+  "sha256": {
+    "node": "971f5ca73b7c1b514856fc770f66d4af884edfa5ec1c157acdc1cee19ab9f8f1",
+    "link": "bc562730d6a8f0ac852a99477554874c7cb9debe5ff7045c8a88ce93cc0d447f"
+  }
+}
