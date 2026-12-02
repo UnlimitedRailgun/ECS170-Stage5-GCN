@@ -1,0 +1,59 @@
+{
+  "dataset": "citeseer",
+  "source_sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  },
+  "groups": {
+    "original": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "fresh": [
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209
+    ]
+  },
+  "model_seed": 170,
+  "epochs": 150,
+  "hidden": 32,
+  "hidden_dropout": 0.5,
+  "learning_rate": 0.01,
+  "weight_decay_input_weight_only": 0.0005,
+  "biases": "trainable",
+  "threads": 4,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "extra_validation_labels": 0,
+  "selection": "highest total inner validation accuracy; ties use candidate order",
+  "candidates": [
+    "original",
+    "tfidf",
+    "lsa64",
+    "lsa64_citations",
+    "lsa64_text_citations"
+  ],
+  "inner_folds": 4,
+  "inner_fold_seed": "1700 + split_seed",
+  "text_transform": "L2-normalized TF-IDF, optional rank-64 truncated SVD, and row normalization",
+  "context": "own vector plus one- and two-step averages, with separately normalized blocks",
+  "text_neighbors": "10 cosine neighbors in the latent text space, excluding self, weighted by positive cosine",
+  "propagation": "the GCN uses the original normalized citation matrix in both layers",
+  "torch_version": "2.14.1+cpu"
+}
