@@ -174,6 +174,95 @@ def embedding_chart(c, results, seed):
         label(c, 326, y, topic.replace("_", " "), 8.7)
 
 
+def citeseer_word_curves(c, source):
+    totals = {(group, model): np.zeros(150) for group in ("original", "fresh")
+              for model in ("baseline", "expanded")}
+    counts = {key: np.zeros(150, dtype=int) for key in totals}
+    with source.open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            key, i = (row["group"], row["model"]), int(row["epoch"]) - 1
+            totals[key][i] += float(row["train_cross_entropy"])
+            counts[key][i] += 1
+    if any(np.any(n != 10) for n in counts.values()):
+        raise ValueError("Expected ten loss observations at every epoch in each group")
+    means = {key: totals[key] / counts[key] for key in totals}
+    ymax = max(2.0, np.ceil(max(x.max() for x in means.values()) * 2) / 2)
+    bottom, height, width = 43, 94, 172
+    for group, left, title in (("original", 43, "Original splits (170-179)"),
+                               ("fresh", 271, "Fresh splits (210-219)")):
+        label(c, left + width / 2, bottom + height + 9, title, 10, bold=True, align="center")
+        for yvalue in np.linspace(0, ymax, 5):
+            y = bottom + height * yvalue / ymax
+            stroke(c, left, y, left + width, y, GRID, 0.55)
+            label(c, left - 4, y - 2.5, f"{yvalue:g}", 7.5, MUTED, align="right")
+        for epoch in (1, 50, 100, 150):
+            x = left + width * (epoch - 1) / 149
+            label(c, x, bottom - 11, str(epoch), 8, MUTED, align="center")
+        for model, color, dash in (("baseline", BLUE, ()), ("expanded", TEAL, (4, 2))):
+            curve = c.beginPath()
+            for epoch, loss in enumerate(means[group, model]):
+                x, y = left + width * epoch / 149, bottom + height * loss / ymax
+                (curve.moveTo if epoch == 0 else curve.lineTo)(x, y)
+            c.setStrokeColor(HexColor(color))
+            c.setLineWidth(1.55)
+            c.setDash(dash)
+            c.drawPath(curve)
+            c.setDash([])
+    c.saveState()
+    c.translate(10, bottom + height / 2)
+    c.rotate(90)
+    label(c, 0, 0, "Mean training cross-entropy", 8.4, MUTED, align="center")
+    c.restoreState()
+    label(c, WIDTH / 2, 19, "Training epoch", 8.5, MUTED, align="center")
+    for left, title, color, dash in ((116, "Original inputs", BLUE, ()), (238, "Expanded inputs", TEAL, (4, 2))):
+        stroke(c, left, 6, left + 20, 6, color, 1.55, dash)
+        label(c, left + 24, 3, title, 8.5)
+
+
+def citeseer_pretraining_curves(c, directory):
+    with (directory / "pretraining_curve.csv").open(encoding="utf-8", newline="") as stream:
+        pretrain = [float(r["unlabeled_loss"]) for r in csv.DictReader(stream)]
+    means = {name: np.zeros(150) for name in ("baseline", "pretrained_gcn32")}
+    counts = {name: np.zeros(150, dtype=int) for name in means}
+    with (directory / "training_curve.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["group"] == "original":
+                name, pos = row["model"], int(row["epoch"]) - 1
+                means[name][pos] += float(row["train_cross_entropy"])
+                counts[name][pos] += 1
+    if any(np.any(count != 10) for count in counts.values()):
+        raise ValueError("An original-split supervised learning curve is missing")
+    panels = ((36, "Unlabeled encoder loss", 0.8, [(pretrain, BLUE, ())]),
+              (267, "Mean supervised cross-entropy", 2.0,
+               [(means["baseline"] / counts["baseline"], BLUE, ()),
+                (means["pretrained_gcn32"] / counts["pretrained_gcn32"], TEAL, (4, 2))]))
+    width, bottom, height = 176, 40, 81
+    for left, name, nominal_max, series in panels:
+        maximum = max(nominal_max, max(max(v) for v, _, _ in series))
+        n = len(series[0][0])
+        label(c, left + width / 2, 131, name, 10, bold=True, align="center")
+        for tick in np.linspace(0, maximum, 5):
+            y = bottom + height * tick / maximum
+            stroke(c, left, y, left + width, y, GRID, 0.5)
+            label(c, left - 4, y - 2.5, f"{tick:.2g}", 7.5, MUTED, align="right")
+        for epoch in (1, n // 2, n):
+            label(c, left + width * (epoch - 1) / (n - 1), bottom - 11, str(epoch), 8, MUTED, align="center")
+        for values, color, dash in series:
+            path = c.beginPath()
+            path.moveTo(left, bottom + height * values[0] / maximum)
+            for i in range(1, n):
+                path.lineTo(left + width * i / (n - 1), bottom + height * values[i] / maximum)
+            c.setStrokeColor(HexColor(color))
+            c.setLineWidth(1.5)
+            c.setDash(dash)
+            c.drawPath(path)
+            c.setDash([])
+    label(c, WIDTH / 2, 16, "Epoch", 8.5, MUTED, align="center")
+    for left, name, color, dash in ((114, "Original GCN-32", BLUE, ()), (241, "Pretrained inputs", TEAL, (4, 2))):
+        stroke(c, left, 5.5, left + 18, 5.5, color, 1.5, dash)
+        label(c, left + 22, 2.5, name, 8.2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("results"))
@@ -184,6 +273,12 @@ def main():
     figure(args.output / "architecture.png", 102, architecture)
     figure(args.output / "convergence.png", 145, lambda c: convergence(c, args.results, config))
     figure(args.output / "cora_embeddings.png", 132, lambda c: embedding_chart(c, args.results, config["model_seeds"][0]))
+    feature_logs = args.results / "citeseer_word_expansion" / "evaluation" / "training_curve.csv"
+    if feature_logs.is_file():
+        figure(args.output / "citeseer_word_expansion.png", 162, lambda c: citeseer_word_curves(c, feature_logs))
+    pretraining = args.results / "citeseer_pretraining"
+    if (pretraining / "pretraining_curve.csv").is_file():
+        figure(args.output / "citeseer_pretraining.png", 146, lambda c: citeseer_pretraining_curves(c, pretraining))
 
 
 if __name__ == "__main__":

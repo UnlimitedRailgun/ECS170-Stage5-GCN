@@ -20,8 +20,8 @@ MODEL_SEED = 170
 
 
 class CiteseerControlGCN(NodeClassifier):
-    def __init__(self, graph):
-        super().__init__(graph.x.shape[1], 16, len(graph.classes), dropout=0.5)
+    def __init__(self, graph, hidden=16):
+        super().__init__(graph.x.shape[1], hidden, len(graph.classes), dropout=0.5)
         self.hidden_bias.requires_grad_(False)
         self.output_bias.requires_grad_(False)
 
