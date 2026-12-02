@@ -1,0 +1,56 @@
+{
+  "n_test": 600,
+  "correct": 463,
+  "accuracy": 0.7716666666666666,
+  "macro_precision": 0.773389782755255,
+  "macro_recall": 0.7716666666666666,
+  "macro_f1": 0.7674723579618385,
+  "confusion_matrix": [
+    [
+      166,
+      10,
+      24
+    ],
+    [
+      16,
+      174,
+      10
+    ],
+    [
+      29,
+      48,
+      123
+    ]
+  ],
+  "per_class": [
+    {
+      "index": 0,
+      "support": 200,
+      "precision": 0.7867298578199052,
+      "recall": 0.83,
+      "f1": 0.8077858880778589
+    },
+    {
+      "index": 1,
+      "support": 200,
+      "precision": 0.75,
+      "recall": 0.87,
+      "f1": 0.8055555555555556
+    },
+    {
+      "index": 2,
+      "support": 200,
+      "precision": 0.7834394904458599,
+      "recall": 0.615,
+      "f1": 0.6890756302521008
+    }
+  ],
+  "dataset": "pubmed",
+  "variant": "gcn16",
+  "seed": 172,
+  "epochs": 150,
+  "hidden": 16,
+  "parameters": 8067,
+  "initial_train_loss": 1.0980395078659058,
+  "final_train_loss": 0.24884292483329773
+}

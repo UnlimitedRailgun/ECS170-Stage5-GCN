@@ -1,0 +1,44 @@
+{
+  "python": "3.12.13",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "device": "cpu",
+  "threads": 4,
+  "epochs": 150,
+  "model_seeds": [
+    170
+  ],
+  "variants": [
+    "gcn16"
+  ],
+  "datasets": [
+    "cora",
+    "citeseer",
+    "pubmed"
+  ],
+  "lr": 0.01,
+  "weight_decay_input_weight_only": 0.0005,
+  "dropout_hidden": 0.5,
+  "optimizer": "Adam",
+  "checkpoint": "final epoch",
+  "split_seeds": [
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179
+  ],
+  "train_per_class": 20,
+  "test_per_class": {
+    "cora": 150,
+    "citeseer": 200,
+    "pubmed": 200
+  },
+  "standard_error": "sample SD of split accuracies / sqrt(number of splits)"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "citeseer",
+  "nodes": 3312,
+  "features": 3703,
+  "classes": [
+    "AI",
+    "Agents",
+    "DB",
+    "HCI",
+    "IR",
+    "ML"
+  ],
+  "class_counts": [
+    249,
+    596,
+    701,
+    508,
+    668,
+    590
+  ],
+  "directed_link_rows": 4715,
+  "raw_self_links": 124,
+  "undirected_edges_excluding_self": 4536,
+  "zero_feature_rows": 0,
+  "train": 120,
+  "test": 1200,
+  "other": 1992,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "split_seed": 170,
+  "sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  }
+}
