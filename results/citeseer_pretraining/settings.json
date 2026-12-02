@@ -1,0 +1,64 @@
+{
+  "dataset": "citeseer",
+  "source_sha256": {
+    "node": "0c5dec749ff43f317e9df992bd1a1ee2106d64251ee2337eb5f78971bf9e9898",
+    "link": "c6069e44df3fbd67ffabe4aa0af8d9e3d6c371af01c8663d9a91680a5e9119b9"
+  },
+  "groups": {
+    "original": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179
+    ],
+    "fresh": [
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229
+    ]
+  },
+  "models": [
+    "baseline",
+    "pretrained_gcn32",
+    "linear_probe",
+    "validated_kernel",
+    "ensemble",
+    "ensemble_refined"
+  ],
+  "seed": 170,
+  "threads": 4,
+  "train_per_class": 20,
+  "test_per_class": 200,
+  "additional_labels": 0,
+  "pretraining": "DGI-style clean/shuffled discrimination on all course words and citation edges",
+  "encoder_width": 512,
+  "encoder_activation": "PReLU",
+  "encoder_lr": 0.001,
+  "encoder_max_epochs": 1000,
+  "encoder_min_epochs": 100,
+  "encoder_patience": 30,
+  "completed_epochs": 553,
+  "best_epoch": 523,
+  "gcn32": "150 epochs, Adam lr 0.01, first-layer weight decay 0.0005, dropout 0.5",
+  "pretrained_gcn32_inputs": "original words plus centered, normalized local and graph encoder activations",
+  "linear_probe": "L2 multinomial logistic regression, C=1, on centered standardized encoder activations",
+  "kernel_features": "normalized two-hop words and normalized encoder/one-more-hop embeddings",
+  "kernel_selection": "maximum leave-one-out accuracy on 120 fitting nodes; ties prefer lowest leave-one-out MSE",
+  "ensemble": "equal weight for centered unit score vectors from baseline, pretrained_gcn32, and validated_kernel",
+  "ensemble_refined": "softmax of 6 times ensemble score, then the same twelve training-label-clamped propagation updates",
+  "reference": "https://arxiv.org/abs/1809.10341",
+  "torch_version": "2.14.1+cpu"
+}
